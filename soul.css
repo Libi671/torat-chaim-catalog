@@ -144,17 +144,18 @@ h1, h2, h3, h4, h5, h6,
   position: relative;
   width: 100%;
   margin-top: 68px;
-  background: #f4f2ee;
+  background: #fff;
 }
 
 .hero-photo {
   display: block;
-  width: 100%;
+  /* at most 75% of the screen's height, and never cropped (Elad, 27.11): on wide screens the image is
+     narrower than the screen, and the white sides blend with the image's white watercolor edges */
+  width: auto;
+  max-width: 100%;
   height: auto;
-  /* on tall-and-wide screens the image would fill the whole screen: cap it, trimming mostly the bottom */
   max-height: 75vh;
-  object-fit: cover;
-  object-position: 50% 15%;
+  margin: 0 auto;
 }
 
 /* A hint that the catalog is below the hero */
@@ -244,8 +245,10 @@ h1, h2, h3, h4, h5, h6,
   /* taller than the crop's own 2.5:1, so the people are bigger (the sides are trimmed);
      the top edge is softened into the title band */
   .hero-photo {
+    width: 100%;
     aspect-ratio: 1.75;
     max-height: none;
+    object-fit: cover;
     object-position: 50% 50%;
     -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%);
     mask-image: linear-gradient(180deg, transparent 0, #000 14%);

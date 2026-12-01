@@ -40,8 +40,9 @@ const programs = [
     ],
     // From the doc "אמון ואמונה כלים מלווים להוראה בכיתה" (1lyrEk-dAOhiiv4jmZCqfMr-XY0DzWm5PP2sFQD5qxwU)
     materials: [
-      { title: 'מצגת על הנושאים הראשונים', note: 'המצגת מתעדכנת', type: 'canva',
-        url: 'https://www.canva.com/design/DAG9ZDzME0I/4Wg3i_MeKXWvIGJuKYevdg/view' },
+      // The updated presentation Elad sent on 1.12.2026 (replaces DAG9ZDzME0I)
+      { title: 'מצגת אמון ואמונה', note: 'המצגת מתעדכנת', type: 'canva',
+        url: 'https://www.canva.com/design/DAHbl_F-Knk/ZW0oH-tbtB2d8MP8QYS42w/view' },
       { title: 'ספר הדרכה למורה', note: 'עם הצעות למערכים, שיושב על הספרון לתלמיד. אפשר לקבל גם בעותק קשיח. כאן מוצגים העמודים הראשונים',
         type: 'pages', dir: 'emun-guide', count: 24, ratio: 1.387, driveId: '1MknNAouw48Qc75HGP9iGLUzaiyY5Cv5h', excerpt: true, fullLabel: 'לספר המלא' },
       { title: 'סרטונים מקוריים שנבנו לתוכנית', type: 'videos', items: [
@@ -66,6 +67,9 @@ const programs = [
         { src: 'content/podcasts/principle-8.m4a', driveId: '11LjeyroK86rEnm8hE-_tGad-C4wxGfVi', title: 'עיקרון שמיני' },
         { src: 'content/podcasts/principle-9.m4a', driveId: '1qN79F2QkO5ceRXHs-DJJODy8Scv3RT2D', title: 'עיקרון תשיעי' },
       ] },
+      // Sent by Elad on 27.11.2026, to go last
+      { title: 'חוברת מערכים למורה (גרסה קודמת של התוכנית)', note: 'אמון ואמונה – מסע להתקרבות: צמיחה וחוסן מתוך אמונה ומשמעות',
+        type: 'pages', dir: 'emun-old-guide', count: 126, ratio: 1.403, pdf: 'emun-old-guide.pdf' },
     ] },
   { id: 4, slug: 'bar-mitzva', title: 'תוכנית בר/בת מצווה', desc: 'מסלול מקיף ומרתק לקראת בר ובת מצווה – חוויות, ספר לימוד, ליווי אישי ואירועי שיא.', badge: 'בר/בת מצווה', file: 'P/בר מצווה פלייר.jpg',
     cats: ['מסעות זהות לתלמידים'],
