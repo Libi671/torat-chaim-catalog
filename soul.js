@@ -218,7 +218,7 @@ function renderDetails(p) {
 
 const MATERIAL_LABELS = {
   pdf: 'PDF', doc: 'מסמך', pages: 'חוברת', videos: 'סרטונים', audio: 'פודקאסט',
-  canva: 'מצגת', units: 'יחידות', image: 'להדפסה', link: 'קישור', order: 'הזמנה',
+  canva: 'מצגת', decks: 'מצגות', units: 'יחידות', image: 'להדפסה', link: 'קישור', order: 'הזמנה',
 };
 const DOWNLOAD_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>';
 const PLAY_ICON = '<svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7c-.8-2.9-2.5-5.4-5.4-6.2C55.8.1 34 0 34 0S12.2.1 6.9 1.6C4 2.4 2.3 4.8 1.5 7.7.1 13 0 24 0 24s.1 11 1.5 16.3c.8 2.9 2.5 5.4 5.4 6.2C12.2 47.9 34 48 34 48s21.8-.1 27.1-1.6c2.9-.8 4.6-3.2 5.4-6.2C67.9 35 68 24 68 24s-.1-11-1.5-16.3z" fill="#e00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>';
@@ -258,6 +258,21 @@ const MATERIAL_RENDERERS = {
   canva: m => materialHead(m, openLink(m.url, 'פתיחה בקנבה')) + `
       <div class="material-frame canva">
         <iframe data-src="${m.url}?embed" title="${m.title}" allow="fullscreen" allowfullscreen loading="lazy"></iframe>
+      </div>`,
+
+  // Interactive HTML presentations: each card opens the full-window presentation in a new tab
+  decks: m => materialHead(m) + `
+      <div class="decks">${m.groups.map(g => `
+        <h4 class="deck-group">${g.title}</h4>
+        <ul class="deck-list">${g.items.map(d => `
+          <li class="deck">
+            <a class="deck-open" href="content/tefila-decks/${d.slug}.html" target="_blank" rel="noopener">
+              <img src="content/tefila-decks/thumbs/${d.slug}.webp" alt="" width="640" height="360" loading="lazy" />
+              <span class="deck-text"><span class="deck-title">${d.title}</span><span class="deck-sub">${d.sub}</span></span>
+            </a>
+            <a class="deck-download" href="content/tefila-decks/offline/${d.slug}.html" download="${d.title.replace(' · ', ' - ')}.html" aria-label="הורדת המצגת ${d.title} לשימוש בלי אינטרנט">הורדה לשימוש בלי אינטרנט ${DOWNLOAD_ICON}</a>
+          </li>`).join('')}
+        </ul>`).join('')}
       </div>`,
 
   // Booklet page images; the scroll box keeps a long booklet from taking over the panel

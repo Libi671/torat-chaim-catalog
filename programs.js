@@ -11,6 +11,9 @@
 //     audio     – podcast episodes played in place (`items: [{ src, driveId, title }]`, the Drive file as fallback).
 //     units     – unit buttons; each opens its page images in a popup (`items: [{ dir, count, driveId, title }]`).
 //     canva     – a Canva design embedded with its public view link.
+//     decks     – interactive HTML presentations from content/tefila-decks, one card each, opened in a new tab
+//                 (`groups: [{ title, items: [{ slug, title, sub }] }]`). <slug>.html loads its media from assets/;
+//                 offline/<slug>.html is Elad's original single file, for classrooms without internet.
 //     image     – a single image (`src`), with the source file in Drive (`driveId`).
 //     link      – a button to an external page (`url`, `label`).
 //     order     – an order form that sends the details to Elad by email.
@@ -139,8 +142,25 @@ const programs = [
       { image: '1gu05lcJ-isHERw2dpelukPc2oIRV6WZD', alt: 'תוכנית הוליסטית לקידום התפילה' },
       { image: '1u8bx0MQujAmCkb3BUg_XzfoRm7yx8PVr', alt: 'יום שיא בנושא התפילה בשילוב משקפי VR' },
     ],
-    // The siddur first (sent by Elad later), then the order he asked for: fan, booklet, sticky notes; then the videos
+    // Elad asked for the lesson presentations at the top; then the siddur, fan, booklet, sticky notes and videos
     materials: [
+      { title: 'מצגות למפגשי תפילה – נה"ר הלב', note: 'הדרכה על מהלך התפילה ושישה מפגשים לכיתה. כל מצגת כוללת הערות למורה', type: 'decks', groups: [
+        { title: 'הדרכה לתפילה', items: [
+          { slug: 'hadracha', title: 'להתחבר מחדש לתפילה', sub: 'מהלך תפילת שחרית בשש תחנות' },
+        ] },
+        { title: 'נוכחות', items: [
+          { slug: 'nochechut-1', title: 'נוכחות 1 · שני פתחים', sub: 'המעבר מטרדות היום לחיבור בתפילה' },
+          { slug: 'nochechut-2', title: 'נוכחות 2 · מקום לתפילה', sub: 'מקום קבוע: נוכחות, ענווה ואינטימיות עם ה׳' },
+        ] },
+        { title: 'הודיה', items: [
+          { slug: 'hodaya-1', title: 'הודיה 1 · ברוך שאמר', sub: 'עוררות שריר ההתפעלות בתפילה' },
+          { slug: 'hodaya-2', title: 'הודיה 2 · הודו לה׳', sub: 'להתחבר לתפילה בשלוש נקודות' },
+        ] },
+        { title: 'רצון', items: [
+          { slug: 'ratzon-1', title: 'רצון 1 · הרצון שלי בתפילה', sub: 'יציקת הרצונות האישיים לתוך תפילת שמונה עשרה' },
+          { slug: 'ratzon-2', title: 'רצון 2 · מציאת חן', sub: 'להוסיף חן לתפילה שלי, ולמצוא חן בתפילות של אחרים' },
+        ] },
+      ] },
       { title: 'סידור נה"ר הלב – עמודי דוגמה', note: 'הסידור שכל תלמיד מקבל בתוכנית, נוסח עדות המזרח. כריכה ועמודים לדוגמה',
         type: 'pages', dir: 'tefila-siddur', count: 5, ratio: 0.77 },
       { title: 'מניפת ההדרכות היומיות – כרטיסיות', type: 'pages', dir: 'tefila-fan', count: 50, ratio: 2.371, driveId: '1iouHSU2hXzRempNZewsmDcUNAij5eJ4N' },

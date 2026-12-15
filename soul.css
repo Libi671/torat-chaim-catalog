@@ -2712,7 +2712,7 @@ body.a11y-no-animations *::after {
 /* ─── CONTENTS (תכנים) BY TYPE ─── */
 .material-type.pages, .material-type.image { background: rgba(212,184,149,0.22); color: #9a7442; }
 .material-type.videos { background: rgba(224,0,0,0.08); color: #c00; }
-.material-type.audio, .material-type.canva { background: rgba(155,89,182,0.12); color: #8e44ad; }
+.material-type.audio, .material-type.canva, .material-type.decks { background: rgba(155,89,182,0.12); color: #8e44ad; }
 .material-type.units { background: rgba(126,177,58,0.14); color: var(--green); }
 .material-type.link, .material-type.order { background: rgba(196,214,0,0.2); color: #7a8500; }
 
@@ -2976,6 +2976,20 @@ body.a11y-no-animations *::after {
 }
 .unit-btn:hover { border-color: var(--green); box-shadow: 0 4px 12px rgba(0,45,86,0.1); transform: translateY(-1px); }
 .unit-btn svg { flex-shrink: 0; width: 22px; height: 22px; fill: none; stroke: var(--green); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ─── PRESENTATION CARDS ─── */
+.decks { padding: 4px 14px 14px; }
+.deck-group { margin: 12px 0 6px; font-size: 0.95rem; font-weight: 800; color: var(--green); }
+.deck-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.deck { border: 1px solid var(--gray-mid); border-radius: 12px; background: var(--white); overflow: hidden; transition: border-color 0.2s, box-shadow 0.2s; }
+.deck:hover { border-color: var(--green); box-shadow: 0 4px 12px rgba(0,45,86,0.1); }
+.deck-open { display: flex; align-items: center; gap: 12px; padding: 8px; color: var(--blue-dark); text-decoration: none; }
+.deck-open img { flex: 0 0 128px; width: 128px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: var(--gray-mid); }
+.deck-text { min-width: 0; display: flex; flex-direction: column; gap: 2px; text-align: right; }
+.deck-title { font-size: 0.95rem; font-weight: 800; line-height: 1.3; }
+.deck-sub { font-size: 0.82rem; line-height: 1.4; color: #5a6b7b; }
+.deck-download { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-top: 1px solid var(--gray-mid); font-size: 0.78rem; font-weight: 600; color: var(--blue-dark); text-decoration: none; }
+.deck-download:hover { text-decoration: underline; }
 
 /* ─── DOCUMENT POPUP ─── */
 .doc-viewer {
