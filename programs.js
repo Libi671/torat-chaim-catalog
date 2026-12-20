@@ -10,6 +10,8 @@
 //     videos    – YouTube videos (`items: [{ id, title }]`), each with a copy-link button.
 //     audio     – podcast episodes played in place (`items: [{ src, driveId, title }]`, the Drive file as fallback).
 //     units     – unit buttons; each opens its page images in a popup (`items: [{ dir, count, driveId, title }]`).
+//                 With `pdf` (in content/) the popup offers the download instead of the Drive link; `links` are clickable
+//                 areas over the pages: [page, left%, top%, width%, height%, url]. `label` replaces the type label.
 //     canva     – a Canva design embedded with its public view link.
 //     decks     – interactive HTML presentations from content/tefila-decks, one card each, opened in a new tab
 //                 (`groups: [{ title, items: [{ slug, title, sub }] }]`). <slug>.html loads its media from assets/;
@@ -127,7 +129,37 @@ const programs = [
     ] },
   { id: 8, slug: 'baba-sali', title: 'מסורת בית אבא', desc: 'תוכנית ייחודית שמחברת בין מסורת לחיים המודרניים – דרך עולם הגסטרונומיה היהודית.', badge: 'תרבות יהודית', file: 'P/פלייר בבאסאלי.jpg',
     cats: ['מסעות זהות לתלמידים'],
+    // The teachers' lessons Elad sent on 20.12.2026 (lessons 1-4 of the booklet). Where the student booklet has QR codes,
+    // these pages have camera icons that link to the videos; `links` keeps them clickable over the page images.
     materials: [
+      { title: 'שיעורים למורים להקרנה בכיתה', note: 'לוחצים על שיעור והוא נפתח. לחיצה על סמל המצלמה או הרמקול בתוך העמוד פותחת את הסרטון או הפיוט',
+        type: 'units', label: 'שיעורים', wide: true, items: [
+        { dir: 'baba-sali-lesson-1', count: 19, pdf: 'baba-sali-lessons/lesson-1.pdf', title: 'שיעור 1 · מסע שורשים: משפחת אביחצירא',
+          links: [
+            [10, 48.0, 69.6, 9.2, 6.9, 'https://drive.google.com/file/d/1T-M9PE4ZuOeC7nOF8X0DeSoixucE0Y1C/view'],
+            [18, 45.1, 65.6, 9.9, 7.0, 'https://drive.google.com/file/d/10g9YpUFK6zQ8ydRXiwIUQqq9rwhv0fXt/view'],
+            [19, 28.1, 40.6, 9.4, 6.6, 'https://drive.google.com/file/d/1K82Xy2jUKJBsCmbwlobYpQ9I-wwid4hn/view'],
+          ] },
+        { dir: 'baba-sali-lesson-2', count: 7, pdf: 'baba-sali-lessons/lesson-2.pdf', title: 'שיעור 2 · צדיק גוזר והקב״ה מקיים',
+          links: [
+            [4, 54.1, 35.0, 25.3, 11.4, 'https://www.youtube.com/watch?v=mxP0yCJXRvo'],
+            [4, 10.0, 59.8, 24.5, 11.6, 'https://www.youtube.com/watch?v=Z5P6UPLsOKA'],
+            [4, 25.7, 38.4, 14.1, 8.4, 'https://drive.google.com/file/d/1Api4tLqVZlEBbAYJwHyaCTO73b3Mj6lC/view'],
+            [4, 52.8, 59.2, 13.9, 8.8, 'https://drive.google.com/file/d/11QwxZmYbTEmFLvNj6Cyi4bwxbEpwBGVM/view'],
+            [6, 54.0, 68.4, 12.9, 8.4, 'https://drive.google.com/file/d/1vuGeWRkaw3oOIn2sRAjkcCXRuZGtqqBl/view'],
+            [7, 66.4, 30.2, 17.3, 11.3, 'https://drive.google.com/file/d/1kKGtyijN9IVUYiYt8anC42dHot3xzOLy/view'],
+          ] },
+        { dir: 'baba-sali-lesson-3', count: 11, pdf: 'baba-sali-lessons/lesson-3.pdf', title: 'שיעור 3 · חשיבות הפיוט במשפחת אביחצירא',
+          links: [
+            [7, 10.6, 67.7, 16.1, 10.5, 'https://drive.google.com/file/d/1C7Fq2MimpX8vRgtjxhT9P8vyuCC1_0Jf/view'],
+            [9, 10.6, 69.5, 12.1, 8.5, 'https://drive.google.com/file/d/1lQpUltxqf89C7hJuO0XwbI1V-eCAfa8-/view?usp=sharing'],
+          ] },
+        { dir: 'baba-sali-lesson-4', count: 8, pdf: 'baba-sali-lessons/lesson-4.pdf', title: 'שיעור 4 · הבבא סאלי, אוהבם של ישראל',
+          links: [
+            [3, 64.2, 67.9, 15.0, 10.2, 'https://drive.google.com/file/d/1gnA6xu4Nro_cv1NeY_kqXhzSEmMxWx6_/view'],
+            [8, 43.8, 22.8, 15.0, 9.0, 'https://drive.google.com/file/d/1hjMu6KPXkKXhuAiUo4FDXmXlirpjA9ik/view'],
+          ] },
+      ] },
       { title: 'חוברת מלווה לתלמידים – מסע זהות לאור חכמי ספרד', type: 'pages', dir: 'baba-sali', count: 65, ratio: 1.414, driveId: '10uG-h04LFrBhCjDGJlnin7ucVxSHUXSr' },
     ] },
   { id: 9, slug: 'tefila', title: 'תפילה – תשפ"ו', desc: 'תוכנית לפיתוח קשר אותנטי לתפילה – כלים מעשיים למורים ולתלמידים לתפילה חיה ומשמעותית.', badge: 'תפילה', file: 'P/tefila-flyer-5787-v2.jpg',

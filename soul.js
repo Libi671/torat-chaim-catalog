@@ -229,17 +229,22 @@ const openLink = (url, label, icon = EXTERNAL_ICON) =>
   `<a class="material-open" href="${url}" target="_blank" rel="noopener noreferrer">${label} ${icon}</a>`;
 
 // content/<dir>/001.webp … ; the ratio only reserves space until each page loads
-function pageImages({ dir, count, ratio = 1.414, title }) {
+// links: clickable areas over a page (videos the original PDF links to), see programs.js
+function pageImages({ dir, count, ratio = 1.414, title, links = [] }) {
   return Array.from({ length: count }, (_, i) => {
     const n = String(i + 1).padStart(3, '0');
-    return `<img src="content/${dir}/${n}.webp" alt="${title} – עמוד ${i + 1}" loading="lazy" style="aspect-ratio: auto 1 / ${ratio}" />`;
+    const img = `<img src="content/${dir}/${n}.webp" alt="${title} – עמוד ${i + 1}" loading="lazy" style="aspect-ratio: auto 1 / ${ratio}" />`;
+    const areas = links.filter(l => l[0] === i + 1);
+    if (!areas.length) return img;
+    return `<div class="page-linked">${img}${areas.map(([, x, y, w, h, url]) =>
+      `<a class="page-link" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="פתיחת הסרטון" title="פתיחת הסרטון" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></a>`).join('')}</div>`;
   }).join('');
 }
 
 function materialHead(m, actions = '') {
   return `
       <header class="material-head">
-        <span class="material-type ${m.type}">${MATERIAL_LABELS[m.type]}</span>
+        <span class="material-type ${m.type}">${m.label || MATERIAL_LABELS[m.type]}</span>
         <div class="material-title">
           <h3>${m.title}</h3>
           ${m.note ? `<p class="material-note">${m.note}</p>` : ''}
@@ -323,8 +328,8 @@ const MATERIAL_RENDERERS = {
 
   // Unit buttons; a click opens the unit right away in the document popup
   units: m => materialHead(m) + `
-      <div class="unit-grid">${m.items.map(u => `
-        <button class="unit-btn" type="button" data-doc="${u.driveId}" data-doc-dir="${u.dir}" data-doc-count="${u.count}" data-doc-title="${u.title}">
+      <div class="unit-grid${m.wide ? ' wide' : ''}">${m.items.map(u => `
+        <button class="unit-btn" type="button" data-doc="${u.dir}">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
           <span>${u.title}</span>
         </button>`).join('')}
@@ -393,17 +398,21 @@ materialsPanel.addEventListener('click', e => {
     return;
   }
   const doc = e.target.closest('[data-doc]');
-  if (doc) openDocViewer({ driveId: doc.dataset.doc, dir: doc.dataset.docDir, count: +doc.dataset.docCount, title: doc.dataset.docTitle });
+  if (doc) openDocViewer(modalProgram.materials.flatMap(m => m.type === 'units' ? m.items : []).find(u => u.dir === doc.dataset.doc));
 });
 
 // ═══ DOCUMENT POPUP ═══
-// A unit's page images shown over the modal, with a link to the original in Drive.
+// A unit's page images shown over the modal, with its PDF to download or a link to the original in Drive.
 const docViewer = document.getElementById('docViewer');
 const docPages = document.getElementById('docViewerPages');
 
 function openDocViewer(doc) {
   document.getElementById('docViewerTitle').textContent = doc.title;
-  document.getElementById('docViewerOpen').href = driveFileUrl(doc.driveId);
+  const open = document.getElementById('docViewerOpen');
+  open.href = doc.pdf ? `content/${doc.pdf}` : driveFileUrl(doc.driveId);
+  open.textContent = doc.pdf ? 'הורדת PDF' : 'פתיחה בדרייב';
+  if (doc.pdf) open.download = `${doc.title.replace(' · ', ' - ').replace(/[:״"]/g, '')}.pdf`;
+  else open.removeAttribute('download');
   docPages.innerHTML = pageImages(doc);
   docPages.scrollTop = 0;
   docViewer.classList.add('open');

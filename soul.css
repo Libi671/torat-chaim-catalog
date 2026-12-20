@@ -2977,6 +2977,8 @@ body.a11y-no-animations *::after {
 .unit-btn:hover { border-color: var(--green); box-shadow: 0 4px 12px rgba(0,45,86,0.1); transform: translateY(-1px); }
 .unit-btn svg { flex-shrink: 0; width: 22px; height: 22px; fill: none; stroke: var(--green); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
+.unit-grid.wide { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+
 /* ─── PRESENTATION CARDS ─── */
 .decks { padding: 4px 14px 14px; }
 .deck-group { margin: 12px 0 6px; font-size: 0.95rem; font-weight: 800; color: var(--green); }
@@ -3055,6 +3057,10 @@ body.a11y-no-animations *::after {
   background: var(--white);
   box-shadow: 0 2px 8px rgba(0,45,86,0.12);
 }
+/* clickable areas (videos) over a page image */
+.page-linked { position: relative; width: 100%; max-width: 760px; margin: 0 auto; }
+.page-link { position: absolute; border-radius: 10px; box-shadow: 0 0 0 3px rgba(0,120,200,0.55); transition: background 0.2s, box-shadow 0.2s; }
+.page-link:hover, .page-link:focus-visible { background: rgba(0,120,200,0.15); box-shadow: 0 0 0 4px rgba(0,120,200,0.9); }
 @media (max-width: 768px) {
   .doc-viewer { padding: 0; }
   .doc-viewer-box { height: 100%; max-width: none; border-radius: 0; }
