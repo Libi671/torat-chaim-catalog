@@ -236,8 +236,8 @@ function pageImages({ dir, count, ratio = 1.414, title, links = [] }) {
     const img = `<img src="content/${dir}/${n}.webp" alt="${title} – עמוד ${i + 1}" loading="lazy" style="aspect-ratio: auto 1 / ${ratio}" />`;
     const areas = links.filter(l => l[0] === i + 1);
     if (!areas.length) return img;
-    return `<div class="page-linked">${img}${areas.map(([, x, y, w, h, url]) =>
-      `<a class="page-link" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="פתיחת הסרטון" title="פתיחת הסרטון" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></a>`).join('')}</div>`;
+    return `<div class="page-linked">${img}${areas.map(([, x, y, w, h, url, label = 'פתיחת הסרטון']) =>
+      `<a class="page-link" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${label}" title="${label}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></a>`).join('')}</div>`;
   }).join('');
 }
 

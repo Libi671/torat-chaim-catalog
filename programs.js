@@ -11,7 +11,7 @@
 //     audio     – podcast episodes played in place (`items: [{ src, driveId, title }]`, the Drive file as fallback).
 //     units     – unit buttons; each opens its page images in a popup (`items: [{ dir, count, driveId, title }]`).
 //                 With `pdf` (in content/) the popup offers the download instead of the Drive link; `links` are clickable
-//                 areas over the pages: [page, left%, top%, width%, height%, url]. `label` replaces the type label.
+//                 areas over the pages: [page, left%, top%, width%, height%, url, label (default: a video)]. `label` replaces the type label.
 //     canva     – a Canva design embedded with its public view link.
 //     decks     – interactive HTML presentations from content/tefila-decks, one card each, opened in a new tab
 //                 (`groups: [{ title, items: [{ slug, title, sub }] }]`). <slug>.html loads its media from assets/;
@@ -129,10 +129,10 @@ const programs = [
     ] },
   { id: 8, slug: 'baba-sali', title: 'מסורת בית אבא', desc: 'תוכנית ייחודית שמחברת בין מסורת לחיים המודרניים – דרך עולם הגסטרונומיה היהודית.', badge: 'תרבות יהודית', file: 'P/פלייר בבאסאלי.jpg',
     cats: ['מסעות זהות לתלמידים'],
-    // The teachers' lessons Elad sent on 20.12.2026 (lessons 1-4 of the booklet). Where the student booklet has QR codes,
-    // these pages have camera icons that link to the videos; `links` keeps them clickable over the page images.
+    // The teachers' lessons Elad sent: 1-4 on 20.12.2026, 5-7 on 21.12.2026 (the booklet's pages 46-60 with clickable QR codes).
+    // In 1-4 camera icons replace the booklet's QR codes. `links` keeps the icons and codes clickable over the page images.
     materials: [
-      { title: 'שיעורים למורים להקרנה בכיתה', note: 'לוחצים על שיעור והוא נפתח. לחיצה על סמל המצלמה או הרמקול בתוך העמוד פותחת את הסרטון או הפיוט',
+      { title: 'שיעורים למורים להקרנה בכיתה', note: 'לוחצים על שיעור והוא נפתח. לחיצה על סמל המצלמה, הרמקול או הקוד בתוך העמוד פותחת את הסרטון או הפיוט',
         type: 'units', label: 'שיעורים', wide: true, items: [
         { dir: 'baba-sali-lesson-1', count: 19, pdf: 'baba-sali-lessons/lesson-1.pdf', title: 'שיעור 1 · מסע שורשים: משפחת אביחצירא',
           links: [
@@ -158,6 +158,23 @@ const programs = [
           links: [
             [3, 64.2, 67.9, 15.0, 10.2, 'https://drive.google.com/file/d/1gnA6xu4Nro_cv1NeY_kqXhzSEmMxWx6_/view'],
             [8, 43.8, 22.8, 15.0, 9.0, 'https://drive.google.com/file/d/1hjMu6KPXkKXhuAiUo4FDXmXlirpjA9ik/view'],
+          ] },
+        { dir: 'baba-sali-lesson-5', count: 5, pdf: 'baba-sali-lessons/lesson-5.pdf', title: 'שיעור 5 · הרב מרדכי אליהו, אביהם של ישראל',
+          links: [
+            [4, 41.8, 17.3, 16.6, 11.7, 'https://www.youtube.com/watch?v=SmWvC5GjOVE'],
+            [4, 28.9, 68.7, 11.8, 8.2, 'https://www.youtube.com/watch?v=1r1zc57_Uvw&t=255s'],
+            [5, 6.3, 25.1, 16.6, 11.7, 'https://www.youtube.com/watch?v=WF6ZfZ4DbNU'],
+          ] },
+        { dir: 'baba-sali-lesson-6', count: 5, pdf: 'baba-sali-lessons/lesson-6.pdf', title: 'שיעור 6 · רבי יוסף משאש, החכם השלם',
+          links: [
+            [3, 41.5, 28.1, 16.8, 11.9, 'https://www.youtube.com/watch?v=4qpUU_JBMrM'],
+            [3, 6.3, 40.6, 12.2, 8.6, 'https://meyda.education.gov.il/files/hemed/Rabanim/mashash/art-harav-mashash.pdf', 'יצירות נוספות של הרב משאש'],
+          ] },
+        { dir: 'baba-sali-lesson-7', count: 5, pdf: 'baba-sali-lessons/lesson-7.pdf', title: 'שיעור 7 · הרב יורם אברג׳ל, מקים עולה של תורה בנתיבות',
+          links: [
+            [4, 41.4, 11.8, 23.2, 16.0, 'https://www.youtube.com/watch?v=mksE6JUyxic'],
+            [4, 44.6, 61.5, 12.2, 8.6, 'https://www.youtube.com/shorts/w123jv1CHiA'],
+            [5, 17.2, 72.2, 11.5, 3.1, 'https://chabadpedia.co.il/index.php/%D7%A0%D7%A4%D7%A9_%D7%94%D7%91%D7%94%D7%9E%D7%99%D7%AA', 'הסבר על הנפש הבהמית'],
           ] },
       ] },
       { title: 'חוברת מלווה לתלמידים – מסע זהות לאור חכמי ספרד', type: 'pages', dir: 'baba-sali', count: 65, ratio: 1.414, driveId: '10uG-h04LFrBhCjDGJlnin7ucVxSHUXSr' },
